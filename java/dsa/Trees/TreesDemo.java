@@ -56,37 +56,7 @@ class Node {
             }
         }
     }
-
-    static boolean preOrderSearch(Node root, int key) {
-        boolean res = false;
-        System.out.println("\treturn: " + res);
-        if (root.data == key) {
-            System.out.println("\treturn: " + res);
-            res = true;
-        } else {
-            System.out.println("\treturn: " + res);
-            for (Node ch : root.child) {
-                preOrderSearch(ch, key);
-                System.out.println("\treturn: " + res);
-            }
-            System.out.println("\treturn: " + res);
-        }
-        return res;
-    }
-
-    static boolean postOrderSearch(Node root, int key) {
-        boolean res = false;
-        for (Node ch : root.child) {
-            preOrderSearch(ch, key);
-        }
-        if (root.data == key) {
-            res = true;
-        } 
-        return res;
-    }
-
 }
-
 
 public class TreesDemo { 
     public static void main(String[] args) {
@@ -118,20 +88,5 @@ public class TreesDemo {
 
         System.out.println("\nBredth First Traversal: ");
         Node.bredthFirst(root);
-
-        System.out.println("\nPre Order Search: ");
-        if (Node.preOrderSearch(root, 5) == true) {
-            System.out.println("Found the search element!");
-        } else {
-            System.out.println("Didn't find the search element!");
-        }
-
-        System.out.println("\nPost Order Search: ");
-        if (Node.postOrderSearch(root, 5) == true) {
-            System.out.println("Found the search element!");
-        } else {
-            System.out.println("Didn't find the search element!");
-        }
-
     }
 }
