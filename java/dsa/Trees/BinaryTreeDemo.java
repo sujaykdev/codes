@@ -1,3 +1,5 @@
+import java.util.ArrayDeque;
+
 class Node {
     int data;
     Node left;
@@ -100,6 +102,21 @@ class Node {
 
         System.out.print(root.data + " ");
     }
+    static void bredthFirst(Node root) {
+        ArrayDeque<Node> que = new ArrayDeque<>();
+        que.add(root);
+        while (que.isEmpty() == false) {
+            Node temp = que.poll();
+            System.out.print(temp.data + " ");
+            if (temp.left != null) {
+                que.add(temp.left);
+            }
+            if (temp.right != null) {
+                que.add(temp.right);
+            }
+        }
+    }
+
 }
 
 public class BinaryTreeDemo {
@@ -144,5 +161,7 @@ public class BinaryTreeDemo {
 
         System.out.println("\nPost-Order Traversal: ");
         Node.postOrder(root);
+
+        System.out.println("========================");
     }
 }
